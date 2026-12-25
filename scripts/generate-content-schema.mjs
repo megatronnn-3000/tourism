@@ -1,5 +1,4 @@
-// Generates studio/schemas/siteContent.ts from the TRANSLATIONS object that is
-// currently hardcoded in index.html. Generated rather than hand-written because
+// Generates studio/schemas/siteContent.ts from src/translations.mjs. Generated rather than hand-written because
 // there are ~200 keys and missing one silently blanks part of the site.
 //
 //   node scripts/generate-content-schema.mjs
@@ -7,14 +6,11 @@
 import {writeFile} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 import path from 'node:path'
-import {extractTranslations, toFieldName, groupOf, assertRoundTrips} from './lib/translations.mjs'
+import {TRANSLATIONS as translations} from '../src/translations.mjs'
+import {toFieldName, groupOf, assertRoundTrips} from './lib/translations.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const SOURCE = path.join(root, 'src', 'template.html')
 const TARGET = path.join(root, 'studio', 'schemas', 'siteContent.ts')
-// GROQ does not guarantee field order, so the build reads this to emit the
-// TRANSLATIONS dictionary in the same order the page has always had.
-const KEY_ORDER = path.join(root, 'scripts', 'key-order.json')
 
 // Anything longer than this gets a multi-line textarea in the Studio.
 const LONG_TEXT = 110
@@ -23,6 +19,7 @@ const GROUP_TITLES = {
   meta: 'Meta & SEO',
   nav: 'Navigation',
   hero: 'Hero',
+  home: 'Homepage',
   trust: 'Trust strip',
   about: 'About us',
   journeys: 'Journeys',
@@ -41,7 +38,6 @@ const GROUP_TITLES = {
 const quote = (value) => `'${String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`
 
 const run = async () => {
-  const translations = await extractTranslations(SOURCE)
   const keys = Object.keys(translations.de)
   assertRoundTrips(keys)
 
@@ -78,7 +74,7 @@ const run = async () => {
 
   const file = `// GENERATED FILE — do not edit by hand.
 // Regenerate with: node scripts/generate-content-schema.mjs
-// Source of truth for the key list is the TRANSLATIONS object in index.html.
+// Source of truth for the key list is src/translations.mjs.
 
 import {defineType, defineField} from 'sanity'
 
@@ -99,9 +95,7 @@ ${fieldLines}
 `
 
   await writeFile(TARGET, file, 'utf8')
-  await writeFile(KEY_ORDER, `${JSON.stringify(keys, null, 2)}\n`, 'utf8')
   console.log(`✓ Wrote ${path.relative(root, TARGET)}`)
-  console.log(`✓ Wrote ${path.relative(root, KEY_ORDER)}`)
   console.log(`  ${keys.length} keys across ${groups.length} groups`)
 }
 

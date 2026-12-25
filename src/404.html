@@ -8,13 +8,12 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/fonts.css">
   <style>
-    /* Self-contained: the main page's stylesheet is inlined in index.html, and
-       duplicating 2,000 lines here to style one sentence is not worth it. */
+    /* Self-contained: this page is served for any unknown URL and should
+       not depend on anything but the fonts. */
     :root {
-      --indigo: #1F3A5F;
-      --sandstone-text: #A45A34;
-      --ivory: #FBF8F3;
-      --charcoal: #2B2926;
+      --brown: #2A211B;
+      --orange: #A63F12;
+      --ivory: #FFF8EF;
     }
 
     * { box-sizing: border-box; }
@@ -26,7 +25,7 @@
       margin: 0;
       padding: 32px;
       background: var(--ivory);
-      color: var(--charcoal);
+      color: var(--brown);
       font-family: Inter, Arial, sans-serif;
       line-height: 1.6;
       text-align: center;
@@ -34,16 +33,14 @@
 
     .code {
       margin: 0 0 8px;
-      color: var(--sandstone-text);
-      font-size: 0.78rem;
+      color: var(--orange);
+      font-size: 1rem;
       font-weight: 800;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-    }
+        }
 
     h1 {
       margin: 0 0 14px;
-      color: var(--indigo);
+      color: var(--brown);
       font-family: Lora, Georgia, serif;
       font-size: clamp(1.9rem, 7vw, 3rem);
       line-height: 1.1;
@@ -52,22 +49,22 @@
     p {
       max-width: 44ch;
       margin: 0 auto 10px;
-      color: rgba(43, 41, 38, 0.75);
+      color: #5F5047;
     }
 
-    .en { color: rgba(43, 41, 38, 0.5); font-size: 0.94rem; }
+    .en { color: #5F5047; font-size: 0.94rem; }
 
     a {
       display: inline-block;
       margin-top: 26px;
       padding: 14px 26px;
-      background: var(--indigo);
+      background: var(--orange);
       color: var(--ivory);
       font-weight: 700;
       text-decoration: none;
     }
 
-    a:hover { background: #162943; }
+    a:hover { background: #85310C; }
   </style>
 </head>
 <body>
@@ -75,8 +72,9 @@
     <p class="code">Fehler 404</p>
     <h1>Diese Seite gibt es nicht.</h1>
     <p>Der Link ist vermutlich veraltet oder enthält einen Tippfehler. Zurück zur Startseite finden Sie alles über private Indienreisen mit Indivoya Tours.</p>
-    <p class="en">This page does not exist. The link is probably outdated or mistyped.</p>
-    <a href="/">Zur Startseite · Back to the homepage</a>
+    <p class="en" lang="en">This page does not exist. The link is probably outdated or mistyped.</p>
+    <a href="/">Zur Startseite</a>
+    <a href="/en/" lang="en">English homepage</a>
   </main>
 </body>
 </html>

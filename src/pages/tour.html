@@ -1,0 +1,44 @@
+<!-- Shared by all seven journeys. {tour} becomes the dictionary prefix. -->
+<section class="tour-hero">
+  <div class="tour-hero-copy">
+    <div data-slot="breadcrumb"></div>
+    <h1 data-i18n="tour.{tour}.heading"></h1>
+    <p class="lede" data-i18n="tour.{tour}.lede"></p>
+    <p data-i18n="tour.{tour}.text"></p>
+    <dl class="season">
+      <dt data-i18n="tour.bestLabel"></dt>
+      <dd data-i18n="tour.{tour}.best"></dd>
+    </dl>
+    <a class="btn btn-large" data-enquire data-i18n="tour.enquire"></a>
+  </div>
+  <img class="tour-hero-image" src="images/{image}.jpg" data-i18n-alt="tour.{tour}.alt" sizes="(min-width: 960px) 55vw, 100vw" fetchpriority="high">
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 data-i18n="tour.highlights"></h2>
+    <ul class="highlights">
+      <li data-i18n="tour.{tour}.fact1"></li>
+      <li data-i18n="tour.{tour}.fact2"></li>
+      <li data-i18n="tour.{tour}.fact3"></li>
+      <li data-i18n="tour.{tour}.fact4"></li>
+    </ul>
+    <a class="link-arrow" data-route="info" data-i18n="tour.prepare"></a>
+  </div>
+</section>
+
+<section class="band band-top-flush" data-tour-photos>
+  <div class="wrap">
+    <h2 data-i18n="tour.photos"></h2>
+    <div class="photo-row" data-slot="tour-photos"></div>
+  </div>
+</section>
+
+<section class="band enquiry-band" data-slot="enquiry-band"></section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 data-i18n="tour.more"></h2>
+    <div class="tour-grid tour-grid-three" data-slot="other-tours" data-heading="h3"></div>
+  </div>
+</section>

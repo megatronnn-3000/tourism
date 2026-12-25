@@ -1,4 +1,4 @@
-// One-time migration: pushes the hardcoded content out of index.html and into
+// Pushes the default copy in src/translations.mjs and the files in images/ into
 // Sanity, so the Studio becomes the source of truth.
 //
 //   node scripts/migrate-content.mjs --dry-run   # show what would happen
@@ -16,11 +16,11 @@ import {createClient} from '@sanity/client'
 import {readdir, readFile} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 import path from 'node:path'
-import {extractTranslations, toFieldName, assertRoundTrips} from './lib/translations.mjs'
+import {TRANSLATIONS as translations} from '../src/translations.mjs'
+import {toFieldName, assertRoundTrips} from './lib/translations.mjs'
 import {requireEnv, optionalEnv, requireProjectId} from './lib/env.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const SOURCE = path.join(root, 'src', 'template.html')
 const IMAGE_DIR = path.join(root, 'images')
 const CONTENT_ID = 'siteContent'
 
@@ -66,7 +66,6 @@ const collectImages = async () => {
 }
 
 const run = async () => {
-  const translations = await extractTranslations(SOURCE)
   const {document, count} = buildContentDocument(translations)
   const images = await collectImages()
 

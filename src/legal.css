@@ -1,14 +1,13 @@
 /* Shared by the three legal pages. They sit outside the CMS and outside the
-   single-page build on purpose: legal text should change through review and
+   page templates on purpose: legal text should change through review and
    version control, not through a text field someone can edit in a hurry. */
 
 :root {
-  --indigo: #1F3A5F;
-  --sandstone-text: #A45A34;
-  --marigold: #E0A03A;
-  --ivory: #FBF8F3;
-  --charcoal: #2B2926;
-  --line: rgba(31, 58, 95, 0.16);
+  --brown: #2A211B;
+  --orange: #A63F12;
+  --saffron: #F29A45;
+  --ivory: #FFF8EF;
+  --line: #E6D5C1;
 }
 
 * { box-sizing: border-box; }
@@ -17,7 +16,7 @@ body {
   margin: 0;
   padding: 0 16px 96px;
   background: var(--ivory);
-  color: var(--charcoal);
+  color: var(--brown);
   font-family: Inter, Arial, sans-serif;
   font-size: 1rem;
   line-height: 1.7;
@@ -37,7 +36,7 @@ header.bar {
 }
 
 header.bar a.home {
-  color: var(--indigo);
+  color: var(--brown);
   font-family: Lora, Georgia, serif;
   font-size: 1.3rem;
   font-weight: 700;
@@ -45,13 +44,13 @@ header.bar a.home {
 }
 
 header.bar nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.9rem; }
-header.bar nav a { color: rgba(43, 41, 38, 0.7); text-decoration: none; }
+header.bar nav a { color: var(--brown); text-decoration: none; }
 header.bar nav a:hover,
-header.bar nav a[aria-current="page"] { color: var(--sandstone-text); }
+header.bar nav a[aria-current="page"] { color: var(--orange); }
 
 h1 {
   margin: 0 0 6px;
-  color: var(--indigo);
+  color: var(--brown);
   font-family: Lora, Georgia, serif;
   font-size: clamp(1.9rem, 6vw, 2.8rem);
   line-height: 1.15;
@@ -59,22 +58,24 @@ h1 {
 
 h2 {
   margin: 44px 0 10px;
-  color: var(--indigo);
+  color: var(--brown);
   font-family: Lora, Georgia, serif;
   font-size: 1.35rem;
 }
 
+h1, h2 { overflow-wrap: break-word; hyphens: auto; }
+
 h3 { margin: 26px 0 6px; font-size: 1.02rem; }
 
-p, li { color: rgba(43, 41, 38, 0.84); }
+p, li { color: var(--brown); }
 ul, ol { padding-left: 20px; }
 li { margin-bottom: 6px; }
 
-a { color: var(--sandstone-text); }
+a { color: var(--orange); }
 
 .updated {
   margin: 0 0 36px;
-  color: rgba(43, 41, 38, 0.55);
+  color: #5F5047;
   font-size: 0.88rem;
 }
 
@@ -83,8 +84,8 @@ a { color: var(--sandstone-text); }
   display: inline-block;
   padding: 1px 7px;
   background: #FBE6C8;
-  border: 1px dashed var(--sandstone-text);
-  color: var(--sandstone-text);
+  border: 1px dashed var(--orange);
+  color: var(--orange);
   font-size: 0.86rem;
   font-weight: 700;
 }
@@ -93,45 +94,37 @@ a { color: var(--sandstone-text); }
   margin: 26px 0;
   padding: 16px 18px;
   background: #fff;
-  border-left: 3px solid var(--marigold);
+  border-left: 3px solid var(--saffron);
   font-size: 0.95rem;
 }
 
 .lang-switch { display: flex; gap: 6px; }
 
-.lang-switch button {
+.lang-switch a {
   padding: 5px 11px;
   border: 1px solid var(--line);
-  background: none;
-  color: rgba(43, 41, 38, 0.65);
+  color: #5F5047;
   font: inherit;
   font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  cursor: pointer;
+  text-decoration: none;
 }
 
-.lang-switch button[aria-pressed="true"] {
-  border-color: var(--indigo);
-  background: var(--indigo);
+.lang-switch a[aria-current="true"] {
+  border-color: var(--brown);
+  background: var(--brown);
   color: var(--ivory);
 }
 
-/* Both languages stay visible without JavaScript, which is the right fallback
-   for a legal document. The note only makes sense in that state. */
 .lang-note {
-  margin: 56px 0 32px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-  color: rgba(43, 41, 38, 0.55);
+  margin: 0 0 32px;
+  color: #5F5047;
   font-size: 0.88rem;
 }
 
-[data-lang-block][hidden] { display: none; }
-
 table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.95rem; }
-th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-th { color: var(--indigo); }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; hyphens: auto; }
+th { color: var(--brown); }
 
 footer.bar {
   margin-top: 64px;

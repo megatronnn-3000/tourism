@@ -1,4 +1,4 @@
-// One-time: turns the three testimonials hardcoded in the template into real
+// One-time: turns the three testimonials in src/translations.mjs into real
 // `review` documents, so reviews have a single source of truth before the build
 // starts reading them from Sanity.
 //
@@ -9,11 +9,10 @@
 import {createClient} from '@sanity/client'
 import {fileURLToPath} from 'node:url'
 import path from 'node:path'
-import {extractTranslations} from './lib/translations.mjs'
+import {TRANSLATIONS as translations} from '../src/translations.mjs'
 import {requireEnv, optionalEnv, requireProjectId} from './lib/env.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const SOURCE = path.join(root, 'src', 'template.html')
 
 // Descending, so ordering by submittedAt reproduces the page's current 1-2-3 order.
 const SEED_DATES = ['2026-03-01T12:00:00Z', '2026-02-01T12:00:00Z', '2026-01-01T12:00:00Z']
@@ -32,8 +31,6 @@ const parseAuthor = (value) => {
 }
 
 const run = async () => {
-  const translations = await extractTranslations(SOURCE)
-
   const reviews = SEED_DATES.map((submittedAt, index) => {
     const n = index + 1
     const de = translations.de[`reviews.${n}.quote`]

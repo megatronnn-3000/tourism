@@ -1,20 +1,23 @@
 // Serves dist/ over HTTP so the built site can be checked the way it is
-// actually deployed.
+// actually deployed, including the redirects in vercel.json.
 //
 //   npm run serve
 //
-// Opening dist/index.html as a file:// URL does not work: the pages reference
-// /fonts.css, /legal.css and /legal.js by absolute path, which file:// resolves
-// against the filesystem root. Fonts and the legal pages' styling silently go
-// missing, so the local preview is not what visitors get.
+// Opening the files directly does not work: pages reference /site.css, /site.js
+// and each other by absolute path.
+//
+// /api/submit-review is not available here; it runs on Vercel only.
 
 import {createServer} from 'node:http'
 import {readFile, stat} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 import path from 'node:path'
+import {loadRedirects, matchRedirect} from './lib/redirects.mjs'
 
-const DIST = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'dist')
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const DIST = path.join(root, 'dist')
 const PORT = Number(process.env.PORT) || 4321
+const redirects = await loadRedirects(path.join(root, 'vercel.json'))
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -40,11 +43,26 @@ const serve = async (response, filePath, status = 200) => {
 }
 
 createServer(async (request, response) => {
-  const requested = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
-  let target = path.join(DIST, requested === '/' ? 'index.html' : requested)
+  let requested, search
+  try {
+    const url = new URL(request.url, 'http://localhost')
+    requested = decodeURIComponent(url.pathname)
+    search = url.search
+  } catch {
+    response.writeHead(400).end('Bad request')
+    return
+  }
+
+  const redirect = matchRedirect(redirects, requested)
+  if (redirect) {
+    response.writeHead(redirect.status, {Location: encodeURI(redirect.location) + search}).end()
+    return
+  }
+
+  let target = path.join(DIST, requested)
 
   // Keep traversal inside dist.
-  if (!target.startsWith(DIST)) {
+  if (target !== DIST && !target.startsWith(DIST + path.sep)) {
     response.writeHead(403).end('Forbidden')
     return
   }
@@ -61,5 +79,4 @@ createServer(async (request, response) => {
   }
 }).listen(PORT, () => {
   console.log(`dist/ is being served at http://localhost:${PORT}`)
-  console.log('Legal pages: /privacy.html  /terms.html  /legal-notice.html')
 })

@@ -1,0 +1,67 @@
+<section class="band page-head">
+  <div class="wrap">
+    <div data-slot="breadcrumb"></div>
+    <div class="form-layout">
+      <div class="prose">
+        <h1 data-i18n="enquiry.title"></h1>
+        <p class="lede" data-i18n="enquiry.lede"></p>
+        <p data-i18n="footer.response"></p>
+        <ul class="contact-list">
+          <li>WhatsApp: <a data-i18n-href="whatsapp.url" target="_blank" rel="noopener">+91 93763 35552</a></li>
+          <li><span data-i18n="footer.phone"></span>: <a href="tel:+919376335552">+91 93763 35552</a></li>
+          <li><span data-i18n="footer.email"></span>: <a href="mailto:govind@indivoyatours.com">govind@indivoyatours.com</a></li>
+        </ul>
+      </div>
+      <form class="form-card" id="anfrage" action="https://api.web3forms.com/submit" method="post" data-enquiry-form data-i18n-msg-sending="form.sending" data-i18n-msg-success="form.success" data-i18n-msg-error="form.error">
+    <input type="hidden" name="access_key" value="97d8b22f-eeff-4241-8cf9-9bdedc1f32de">
+    <input type="hidden" name="subject" value="New Enquiry">
+    <input type="hidden" name="from_name" value="Indivoya Tours Website">
+    <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="form-grid">
+            <div class="field field-full">
+        <label for="destination" data-i18n="form.destination"></label>
+        <select id="destination" name="destination" data-destination data-slot="destinations"></select>
+      </div>
+      <div class="field">
+        <label for="name" data-i18n="form.name"></label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="email" data-i18n="form.email"></label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="phone" data-i18n="form.phone"></label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" data-i18n-placeholder="form.phonePlaceholder">
+      </div>
+      <div class="field">
+        <label for="people" data-i18n="form.people"></label>
+        <input id="people" name="people" type="number" min="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="travel-from" data-i18n="form.dateFrom"></label>
+        <input id="travel-from" name="travel_from" type="date" autocomplete="off" data-travel-from>
+      </div>
+      <div class="field">
+        <label for="travel-to" data-i18n="form.dateTo"></label>
+        <input id="travel-to" name="travel_to" type="date" autocomplete="off" data-travel-to>
+      </div>
+      <div class="field field-full">
+        <label for="interests" data-i18n="form.interests"></label>
+        <input id="interests" name="interests" type="text" data-i18n-placeholder="form.interestsPlaceholder">
+      </div>
+      <div class="field field-full">
+        <label for="message" data-i18n="form.message"></label>
+        <textarea id="message" name="message" data-i18n-placeholder="form.messagePlaceholder"></textarea>
+      </div>
+      <div class="consent">
+        <input id="privacy" name="privacy" type="checkbox" required>
+        <label for="privacy" data-i18n="form.consent"></label>
+      </div>
+      <button class="btn" type="submit" data-i18n="form.submit"></button>
+      <p class="form-status" role="status" aria-live="polite" data-form-status hidden></p>
+    </div>
+  </form>
+    </div>
+  </div>
+</section>

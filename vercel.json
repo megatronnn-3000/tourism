@@ -2,5 +2,13 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "framework": null
+  "framework": null,
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/:path(.+)/index.html", "destination": "/:path/", "permanent": true },
+    { "source": "/:page(reisen|wellness|ueber-uns|reiseinfos|galerie|bewertungen|kontakt|en)", "destination": "/:page/", "permanent": true },
+    { "source": "/reisen/:tour([^/.]+)", "destination": "/reisen/:tour/", "permanent": true },
+    { "source": "/en/:page(journeys|wellness|about|travel-info|gallery|reviews|contact)", "destination": "/en/:page/", "permanent": true },
+    { "source": "/en/journeys/:tour([^/.]+)", "destination": "/en/journeys/:tour/", "permanent": true }
+  ]
 }

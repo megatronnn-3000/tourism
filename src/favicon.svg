@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Indivoya Tours">
-  <rect width="64" height="64" rx="13" fill="#1F3A5F"/>
+  <rect width="64" height="64" rx="13" fill="#A63F12"/>
   <text
     x="32"
     y="43"
@@ -8,6 +8,6 @@
     font-size="30"
     font-weight="700"
     letter-spacing="1"
-    fill="#E0A03A"
+    fill="#FFF8EF"
   >IT</text>
 </svg>

@@ -1,0 +1,64 @@
+<!-- The ids on this page (reisen, tour-*, ueber-uns, bewertungen, wellness,
+     impressionen, reiseinfos, anfrage, kontakt in the footer) are the anchors of
+     the former one-page site. Old links point at them, so they have to stay. -->
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="hero-tagline" data-i18n="hero.title"></p>
+    <h1 data-i18n="hero.headline"></h1>
+    <p class="lede" data-i18n="hero.lede"></p>
+    <a class="btn btn-large" data-enquire data-i18n="hero.cta"></a>
+  </div>
+  <img class="hero-image" src="images/hero-camel.jpg" data-i18n-alt="hero.alt" sizes="(min-width: 960px) 60vw, 100vw" fetchpriority="high">
+</section>
+
+<section class="band" id="reisen">
+  <div class="wrap">
+    <div class="section-heading">
+      <h2 data-i18n="journeys.title"></h2>
+      <p data-i18n="journeys.lede"></p>
+    </div>
+    <div class="tour-grid" data-slot="tours" data-heading="h3"></div>
+  </div>
+</section>
+
+<section class="band band-sand" id="ueber-uns">
+  <div class="wrap split">
+    <img class="portrait" src="images/govind.jpg" data-i18n-alt="about.alt" sizes="(min-width: 960px) 420px, 100vw">
+    <div class="prose">
+      <h2 data-i18n="home.govindTitle"></h2>
+      <p data-i18n="about.p2"></p>
+      <div data-slot="trust"></div>
+      <a class="link-arrow" data-route="about" data-i18n="home.govindCta"></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="bewertungen">
+  <div class="wrap">
+    <div class="section-heading"><h2 data-i18n="reviews.eyebrow"></h2></div>
+    <div class="feedback" data-slot="feedback" data-limit="3" data-heading="h3"></div>
+    <a class="link-arrow" data-route="reviews" data-i18n="home.reviewsCta"></a>
+  </div>
+</section>
+
+<section class="band band-top-flush">
+  <div class="wrap">
+    <div class="section-heading"><h2 data-i18n="home.moreTitle"></h2></div>
+    <div class="explore">
+      <article class="explore-item" id="wellness">
+        <img src="images/rishikesh-shiva.jpg" alt="" sizes="(min-width: 960px) 380px, 120px">
+        <div><h3><a data-route="wellness" data-i18n="wellness.title"></a></h3><p data-i18n="home.wellnessText"></p></div>
+      </article>
+      <article class="explore-item" id="impressionen">
+        <img src="images/gallery/hawa-mahal.jpg" alt="" sizes="(min-width: 960px) 380px, 120px">
+        <div><h3><a data-route="gallery" data-i18n="gallery.title"></a></h3><p data-i18n="gallery.lede"></p></div>
+      </article>
+      <article class="explore-item" id="reiseinfos">
+        <img src="images/gallery/india-gate.jpg" alt="" sizes="(min-width: 960px) 380px, 120px">
+        <div><h3><a data-route="info" data-i18n="info.title"></a></h3><p data-i18n="info.lede"></p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band enquiry-band" id="anfrage" data-slot="enquiry-band"></section>

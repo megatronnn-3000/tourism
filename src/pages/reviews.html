@@ -1,0 +1,48 @@
+<section class="band page-head">
+  <div class="wrap">
+    <div data-slot="breadcrumb"></div>
+    <h1 data-i18n="reviews.title"></h1>
+    <div class="feedback" data-slot="feedback" data-heading="h2"></div>
+  </div>
+</section>
+<section class="band band-sand">
+  <div class="wrap form-layout">
+    <div class="prose">
+      <h2 data-i18n="reviews.formTitle"></h2>
+      <p data-i18n="reviews.formLede"></p>
+    </div>
+    <form class="review-form" method="post" action="/api/submit-review" data-review-form data-i18n-msg-sending="reviews.formSending" data-i18n-msg-success="reviews.formSuccess" data-i18n-msg-error="reviews.formError">
+      <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="review-form-grid">
+        <div class="field">
+          <label for="review-author" data-i18n="reviews.formName"></label>
+          <input id="review-author" name="author" type="text" autocomplete="name" maxlength="80" required>
+        </div>
+        <div class="field">
+          <label for="review-city" data-i18n="reviews.formCity"></label>
+          <input id="review-city" name="city" type="text" maxlength="80">
+        </div>
+        <fieldset class="field field-full rating-field">
+          <legend data-i18n="reviews.formRating"></legend>
+          <div class="rating-stars">
+            <input id="star-5" name="rating" type="radio" value="5" required><label for="star-5" data-i18n-aria-label="reviews.star5">★</label>
+            <input id="star-4" name="rating" type="radio" value="4"><label for="star-4" data-i18n-aria-label="reviews.star4">★</label>
+            <input id="star-3" name="rating" type="radio" value="3"><label for="star-3" data-i18n-aria-label="reviews.star3">★</label>
+            <input id="star-2" name="rating" type="radio" value="2"><label for="star-2" data-i18n-aria-label="reviews.star2">★</label>
+            <input id="star-1" name="rating" type="radio" value="1"><label for="star-1" data-i18n-aria-label="reviews.star1">★</label>
+          </div>
+        </fieldset>
+        <div class="field field-full">
+          <label for="review-text" data-i18n="reviews.formText"></label>
+          <textarea id="review-text" name="quote" minlength="20" maxlength="1200" required data-i18n-placeholder="reviews.formTextPlaceholder"></textarea>
+        </div>
+        <div class="consent">
+          <input id="review-consent" name="consent" type="checkbox" required>
+          <label for="review-consent" data-i18n="reviews.formConsent"></label>
+        </div>
+        <button class="btn" type="submit" data-i18n="reviews.formSubmit"></button>
+        <p class="form-status" role="status" aria-live="polite" data-review-status hidden></p>
+      </div>
+    </form>
+  </div>
+</section>
